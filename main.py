@@ -4,6 +4,8 @@ from selenium import webdriver
 from selenium.webdriver.common.by import By
 
 
+import utils.transport
+import utils.session
 USERNAME = "ACCOUNT_USER"
 PASSWORD = "ACCOUNT_PASS"
 URL = "https://www.netflix.com/browse/my-list"
@@ -47,7 +49,7 @@ def pin_numbers(browser):
     try:
         numbers = browser.find_elements(By.CLASS_NAME, "pin-number-input")
 
-        for i in range(300, 10000):
+        for i in range(0, 10000):
             n = list(map(int, str(i)))
 
             time.sleep(0.1)
